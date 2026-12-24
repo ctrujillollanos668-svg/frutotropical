@@ -19,9 +19,9 @@ window.showNotify = (type, title, text = '') => {
 
     const styles = {
         success: {
-            iconBg: '#FEF3C7',
-            iconColor: '#B45309',
-            bar: 'linear-gradient(90deg, #F59E0B, #EA580C)',
+            iconBg: '#DCFCE7',
+            iconColor: '#16A34A',
+            bar: '#22C55E',
             svg: '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>',
         },
         error: {
@@ -99,7 +99,7 @@ window.showNotify = (type, title, text = '') => {
     stack.appendChild(card);
 
     requestAnimationFrame(() => card.classList.add('ft-show'));
-    setTimeout(dismiss, 4000);
+    setTimeout(dismiss, 2000);
 };
 
 window.copyToClipboard = (text, label = 'Copiado al portapapeles') => {
