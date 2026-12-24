@@ -41,6 +41,13 @@ class Deposit extends Model
             return null;
         }
 
+        // 1. Primero desde BD persistente (nunca se borra en Wasmer/nube)
+        $fromDb = MediaFile::dataUri($this->proof_image);
+        if ($fromDb) {
+            return $fromDb;
+        }
+
+        // 2. Fallback a disco local
         $relative = ltrim($this->proof_image, '/');
         $candidates = [
             public_path($relative),

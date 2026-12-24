@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Deposit;
+use App\Models\MediaFile;
 use App\Services\WalletService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -64,10 +65,7 @@ class DepositController extends Controller
     public function destroy(Deposit $deposit): RedirectResponse
     {
         if ($deposit->proof_image) {
-            $path = public_path(ltrim($deposit->proof_image, '/'));
-            if (is_file($path)) {
-                @unlink($path);
-            }
+            MediaFile::deleteByPath($deposit->proof_image);
         }
 
         $deposit->delete();

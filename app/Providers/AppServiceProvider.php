@@ -33,6 +33,8 @@ class AppServiceProvider extends ServiceProvider
                     if (! Schema::hasTable('users')) {
                         Artisan::call('migrate', ['--force' => true]);
                         Artisan::call('db:seed', ['--force' => true]);
+                    } elseif (! Schema::hasTable('media_files')) {
+                        Artisan::call('migrate', ['--force' => true]);
                     }
                 } catch (\Throwable) {
                     // Ignorar si la base de datos aún no responde durante el arranque

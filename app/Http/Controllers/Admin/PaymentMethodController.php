@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\MediaFile;
 use App\Models\PaymentMethod;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -88,10 +89,7 @@ class PaymentMethodController extends Controller
     public function destroy(PaymentMethod $paymentMethod): RedirectResponse
     {
         if ($paymentMethod->qr_image) {
-            $path = public_path(ltrim($paymentMethod->qr_image, '/'));
-            if (is_file($path)) {
-                @unlink($path);
-            }
+            MediaFile::deleteByPath($paymentMethod->qr_image);
         }
 
         $paymentMethod->delete();
@@ -101,16 +99,6 @@ class PaymentMethodController extends Controller
 
     protected function storeQrFile(Request $request): string
     {
-        $dir = public_path('uploads/qr');
-        if (! is_dir($dir)) {
-            mkdir($dir, 0755, true);
-        }
-
-        $file = $request->file('qr_image');
-        $ext = strtolower($file->getClientOriginalExtension() ?: 'png');
-        $filename = 'qr_'.now()->format('YmdHis').'_'.Str::random(6).'.'.$ext;
-        $file->move($dir, $filename);
-
-        return 'uploads/qr/'.$filename;
+        return MediaFile::storeUploadedFile($request->file('qr_image'), 'qr', 'qr');
     }
 }

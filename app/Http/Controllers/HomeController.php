@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\MediaFile;
 use App\Models\PaymentMethod;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
@@ -51,6 +52,15 @@ class HomeController extends Controller
             }
         }
 
+        // Fallback persistente desde base de datos (para Wasmer/nube)
+        $media = MediaFile::findByPath("uploads/{$folder}/{$safeName}");
+        if ($media) {
+            return response(base64_decode($media->content_base64), 200, [
+                'Content-Type' => $media->mime_type,
+                'Cache-Control' => 'public, max-age=86400',
+            ]);
+        }
+
         abort(404);
     }
 
@@ -74,6 +84,15 @@ class HomeController extends Controller
                     'Cache-Control' => 'public, max-age=86400',
                 ]);
             }
+        }
+
+        // Fallback persistente desde base de datos (para Wasmer/nube)
+        $media = MediaFile::findByPath($clean);
+        if ($media) {
+            return response(base64_decode($media->content_base64), 200, [
+                'Content-Type' => $media->mime_type,
+                'Cache-Control' => 'public, max-age=86400',
+            ]);
         }
 
         abort(404);

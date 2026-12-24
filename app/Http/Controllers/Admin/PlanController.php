@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\MediaFile;
 use App\Models\Plan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -37,10 +38,7 @@ class PlanController extends Controller
 
         if ($request->hasFile('image')) {
             if ($plan->image) {
-                $oldPath = public_path(ltrim($plan->image, '/'));
-                if (is_file($oldPath)) {
-                    @unlink($oldPath);
-                }
+                MediaFile::deleteByPath($plan->image);
             }
             $data['image'] = $this->storePlanImage($request);
         }
@@ -71,10 +69,7 @@ class PlanController extends Controller
         }
 
         if ($plan->image) {
-            $oldPath = public_path(ltrim($plan->image, '/'));
-            if (is_file($oldPath)) {
-                @unlink($oldPath);
-            }
+            MediaFile::deleteByPath($plan->image);
         }
 
         $plan->delete();
@@ -84,17 +79,7 @@ class PlanController extends Controller
 
     protected function storePlanImage(Request $request): string
     {
-        $dir = public_path('uploads/plans');
-        if (! is_dir($dir)) {
-            mkdir($dir, 0755, true);
-        }
-
-        $file = $request->file('image');
-        $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-        $filename = 'plan_'.now()->format('YmdHis').'_'.Str::random(6).'.'.$ext;
-        $file->move($dir, $filename);
-
-        return 'uploads/plans/'.$filename;
+        return MediaFile::storeUploadedFile($request->file('image'), 'plans', 'plan');
     }
 
     protected function validatePlan(Request $request): array

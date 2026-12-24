@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Deposit;
+use App\Models\MediaFile;
 use App\Models\PaymentMethod;
 use App\Models\Plan;
 use App\Models\ReferralCommission;
@@ -241,22 +242,18 @@ class MobileApiController extends Controller
             'proof_image' => ['required', 'file', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
         ]);
 
-        $uploadDir = public_path('uploads/proofs');
-        if (! is_dir($uploadDir)) {
-            mkdir($uploadDir, 0755, true);
-        }
-
-        $file = $request->file('proof_image');
-        $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-        $filename = 'proof_'.$request->user()->id.'_'.now()->format('YmdHis').'_'.Str::random(6).'.'.$ext;
-        $file->move($uploadDir, $filename);
+        $proofPath = MediaFile::storeUploadedFile(
+            $request->file('proof_image'),
+            'proofs',
+            'proof_'.$request->user()->id
+        );
 
         $deposit = Deposit::create([
             'user_id' => $request->user()->id,
             'amount' => (float) $validated['amount'],
             'payment_method' => $validated['payment_method'],
             'transaction_hash' => $validated['transaction_hash'] ?: null,
-            'proof_image' => 'uploads/proofs/'.$filename,
+            'proof_image' => $proofPath,
             'status' => 'pending',
         ]);
 
