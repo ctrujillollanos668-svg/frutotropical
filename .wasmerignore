@@ -1,0 +1,11 @@
+.git/
+node_modules/
+tests/
+storage/logs/*.log
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+.env.example
+phpunit.xml
+README.md
+AGENTS.md

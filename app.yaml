@@ -1,0 +1,17 @@
+kind: wasmer.io/App.v0
+name: frutotropicales
+package: .
+debug: false
+
+env:
+  APP_NAME: "FrutoTropicales"
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_LOCALE: es
+  APP_FALLBACK_LOCALE: es
+  APP_TIMEZONE: America/Bogota
+  SESSION_DRIVER: cookie
+  SESSION_LIFETIME: "1440"
+  CACHE_STORE: array
+  QUEUE_CONNECTION: sync
+  LOG_CHANNEL: stderr
