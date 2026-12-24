@@ -99,7 +99,7 @@ window.showNotify = (type, title, text = '') => {
     stack.appendChild(card);
 
     requestAnimationFrame(() => card.classList.add('ft-show'));
-    setTimeout(dismiss, 2000);
+    setTimeout(dismiss, 1000);
 };
 
 window.copyToClipboard = (text, label = 'Copiado al portapapeles') => {
